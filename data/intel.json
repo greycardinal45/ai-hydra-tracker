@@ -585,5 +585,26 @@
       "c2-5",
       "sd-3"
     ]
+  },
+  {
+    "id": "intel-jadepuffer",
+    "date": "2026-07-03",
+    "title": "JADEPUFFER: LLM-automated ransomware — real execution, overhyped autonomy",
+    "source": "Sysdig TRT / Krypt3ia (independent analysis) / CSO Online",
+    "type": "Autonomous malware",
+    "severity": "high",
+    "url": "https://www.sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion",
+    "document": "https://greycardinal45.github.io/ai-hydra-tracker/docs/JADEPUFFER_Agentic_Ransomware_Analysis_v0.8.md",
+    "summary": "Sysdig documented an intrusion exploiting CVE-2025-3248 (Langflow RCE, CVSS 9.8) where over 600 Base64-encoded Python payloads were delivered by what Sysdig assessed to be an LLM agent. The attack chain included database exfiltration, credential harvesting (OpenAI, Anthropic, DeepSeek, Gemini API keys), lateral movement to MySQL/Nacos via CVE-2021-29441, backdoor admin insertion, AES encryption of 1,342 Nacos configuration items, table destruction, and cron-based C2 beaconing. LLM behavioural signatures are strong: self-narrating code, a 31-second adaptive diagnostic correction (diagnosed a subprocess PATH failure, reimported bcrypt as a Python module, regenerated and reinserted the hash — 15 lines of coordinated code), and adaptive XML-to-JSON parser rewriting. However, the operation is fundamentally discredited at the business logic layer. The ransom note demanded payment to 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy — the canonical example address from Bitcoin developer documentation, a training-data hallucination. No attacker would use a documentation placeholder. The AES encryption key was generated, printed once to the agent log, and never stored or transmitted — the attacker cannot decrypt. Sysdig never disclosed whether the observation was a customer environment, honeypot, or research deployment, and explicitly stated they had no visibility into the agent's system prompt or configuration. Independent analysts (Krypt3ia, CSO Online) assessed this as a human-supervised AI agent, not a fully autonomous system. Media coverage (Forbes, Dark Reading, BleepingComputer) stripped Sysdig's caveats and framed it as 'the first ransomware attack run start to finish by an AI agent' — a claim the evidence does not support.",
+    "analysis": "JADEPUFFER is a case study in the gap between execution capability and operational understanding. The LLM can exploit, pivot, adapt, encrypt, persist, and demand ransom. It cannot manage a decryption key or generate a valid Bitcoin wallet address. These are not edge-case failures — they are fundamental to the ransomware business model. Every ransomware operation from CryptoLocker through LockBit through The Gentlemen has key management and a working payment channel because the entire monetisation model depends on them. An LLM that encrypts data without preserving the key and demands payment to a documentation example address does not understand what ransomware is — it understands what ransomware looks like. This distinction maps directly to the framework's remaining red gaps. ao-3 (environment value assessment) requires AI that understands business context, not just technical exploitation. ip-1 (selective IP targeting) requires AI that understands what data is worth stealing. JADEPUFFER demonstrates neither. It encrypts indiscriminately and cannot monetise. The 'fully autonomous' framing is vendor marketing amplified by uncritical media. Sysdig itself hedges with 'we assess' and acknowledges no visibility into the agent configuration. The most accurate description is: human-initiated, LLM-executed ransomware with adaptive but operationally flawed automation. It sits between the Chinese state actor Claude Code case (80–90% automation with human targeting, which achieved its objectives) and The Gentlemen (AI-assisted development with human field operations and a working business model). JADEPUFFER shows more execution automation than either but less operational competence than both. For the Hydra thesis, JADEPUFFER illustrates exactly why ao-3 and ip-1 remain red: the execution layer is commodity; the understanding layer is not.",
+    "capabilityImpact": "No status change. Reinforces ia-1, ia-2 (EXISTS), ao-1, ao-2 (EXISTS/PARTIAL), cl-3 (PARTIAL), pc-1 (EXISTS). The hallucinated Bitcoin address and lost encryption key actively weaken the case for advancing any orchestration-layer assessment. The gap between 'can execute' and 'understands what it is executing' remains open.",
+    "gapsAffected": [
+      "ia-1",
+      "ia-2",
+      "ao-1",
+      "ao-2",
+      "cl-3",
+      "pc-1"
+    ]
   }
 ]

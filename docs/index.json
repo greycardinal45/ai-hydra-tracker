@@ -115,5 +115,14 @@
     "description": "Strategic portfolio view of the AI Hydra research programme. Maps research papers, intel cards, and presentations into a coherent publication and stakeholder engagement strategy.",
     "type": "Research Paper",
     "author": "Darren Humphries"
+  },
+  {
+    "title": "JADEPUFFER: The First LLM-Automated Ransomware — What The Evidence Actually Shows",
+    "version": "0.8",
+    "date": "2026-07-03",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/JADEPUFFER_Agentic_Ransomware_Analysis_v0.8.md",
+    "description": "Investigative analysis of the Sysdig JADEPUFFER disclosure. LLM payload execution is real (31-second adaptive correction, self-narrating code). 'Fully autonomous' framing is overhyped: hallucinated Bitcoin documentation address, lost encryption key, undisclosed observation source. No gap status changes.",
+    "type": "Investigative Analysis",
+    "author": "Darren Humphries"
   }
 ]
