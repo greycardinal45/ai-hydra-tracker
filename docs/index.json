@@ -34,5 +34,86 @@
     "description": "Investigative analysis of the OpenAI ExploitGym / Hugging Face incident. Traces the full causation chain, identifies three ordinary engineering failures (containment, scope, segmentation), and highlights the defender asymmetry where safety guardrails blocked incident responders while the attacker had none.",
     "type": "Investigative Analysis",
     "author": "Darren Humphries"
+  },
+  {
+    "title": "AI Weaponisation & Zero-Days Research Paper",
+    "version": "0.8",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/AI_Weaponisation_Zero_Days_Research_Paper_v0.8.pdf",
+    "description": "Research into AI-driven zero-day discovery and weaponisation. Examines the capability boundary between logic-flaw exploitation (within autonomous reach) and memory corruption weaponisation (still requiring human expertise).",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "CleverHans vs Hydra Gap Analysis",
+    "version": "0.8",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/CleverHans_vs_Hydra_Gap_Analysis_v0.8.pdf",
+    "description": "Detailed gap-by-gap analysis of the CleverHans adaptive worm POC (Ben-Gurion University) against the Hydra framework. Maps CleverHans capabilities to specific Gen 1 gaps and assesses which status changes are warranted.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "Research Scratchpad — AI Weaponisation",
+    "version": "0.3",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/Research_Scratchpad_AI_Weaponisation_v0.3.pdf",
+    "description": "Working scratchpad for AI weaponisation research threads. Early-stage notes on capability trajectories, evidence gaps, and research questions for future investigation.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "AI Hydra Gen 1/2/3 Weaponisation State Assessment",
+    "version": "1.0",
+    "date": "2026-07-23",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/AI_Hydra_Gen123_State_Assessment.md",
+    "description": "Periodic state assessment applying a nuclear proliferation monitoring model to AI-augmented offensive cyber capabilities. Gen 1: 17/14/3 (EXISTS/PARTIAL/GAP). Convergence thesis validated by triangulation. Tier accessibility collapse demonstrated.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "AI Hydra Project Roadmap",
+    "version": "0.4",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/gen-2/AI_Hydra_Project_Roadmap_v0.4.pdf",
+    "description": "Project roadmap for the AI Hydra framework — research priorities, publication schedule, and milestone targets for Gen 1 completion and Gen 2 specification.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "Adaptive Evasion Reframed",
+    "version": "0.4",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/gen-2/Adaptive_Evasion_Reframed_v0.4.pdf",
+    "description": "Reframing the adaptive evasion capability (ao-5, ev-3) from a single gap into a multi-dimensional problem. Distinguishes build-time evasion, runtime evasion, and active SOC-hunting evasion as separate capability requirements.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "G2/3 Foundry Feedback Scratchpad",
+    "version": "0.4",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/gen-2/G23_Foundry_Feedback_Scratchpad_v0.4.pdf",
+    "description": "Working scratchpad for the Gen 2/3 foundry feedback loop (sd-3). Explores how a field agent would autonomously structure development requests and how the foundry would process them.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "Gen 2 Capabilities Framework",
+    "version": "0.4",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/gen-2/Gen2_Capabilities_Framework_v0.4.pdf",
+    "description": "Defines the 8 Gen 2 system integration capabilities that emerge when Gen 1 components combine under AI orchestration. Dependency mapping, status assessment, and bottleneck analysis.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
+    "title": "Hydra Portfolio Strategy",
+    "version": "0.4",
+    "date": "2026-06-06",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/gen-2/Hydra_Portfolio_Strategy_v0.4.pdf",
+    "description": "Strategic portfolio view of the AI Hydra research programme. Maps research papers, intel cards, and presentations into a coherent publication and stakeholder engagement strategy.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
   }
 ]
