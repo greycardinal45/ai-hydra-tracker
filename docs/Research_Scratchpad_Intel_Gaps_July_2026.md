@@ -19,9 +19,17 @@
 
 **Summary:** Sysdig documented the first ransomware operation run entirely by an autonomous LLM agent. JADEPUFFER exploited CVE-2025-3248 (Langflow RCE), then the agent autonomously performed recon, credential theft, lateral movement, persistence, encryption, and ransom note delivery. Adapted in real-time, retrying failed steps within 31 seconds. Sysdig coined the term "Agentic Threat Actor" (ATA).
 
-**Preliminary assessment:** This is potentially significant — the first documented end-to-end autonomous ransomware in the wild (not a POC). Maps to ao-1, ao-2, ia-1, ia-2, cl-3, pc-1. If verified, could be the strongest single evidence for ao-1/ao-2 operating in a production offensive context. Need to verify: was this a real-world attack or a honeypot observation? Was the agent truly autonomous or human-supervised? What model was used?
+**VERIFIED 23 July 2026 — partially real, partially overhyped.**
 
-**Priority:** HIGH — verify primary source before card creation.
+**What is real:** An actual intrusion occurred exploiting CVE-2025-3248 (Langflow RCE, CVSS 9.8). 600+ Base64-encoded Python payloads delivered. Attack chain: dumped PostgreSQL, harvested API keys (OpenAI, Anthropic, DeepSeek, Gemini), enumerated MinIO with default creds, pivoted to MySQL/Nacos via CVE-2021-29441, inserted backdoor admin, encrypted 1,342 Nacos config items with AES_ENCRYPT(), destroyed tables, established cron C2 to 45.131.66[.]106:4444. Strong evidence an LLM generated the payloads: self-narrating code comments, 31-second adaptive diagnostic correction (diagnosed PATH issue, reimported bcrypt, reinserted correctly — 15 lines in 31 seconds), adaptive XML-to-JSON parser rewrite, and critically the ransom note demanded payment to `3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy` — the canonical example address from Bitcoin developer documentation. That is a classic LLM training-data hallucination. No real attacker would use a documentation example address.
+
+**What is overhyped:** The "fully autonomous" framing. Sysdig itself hedges: "we assess to be the first documented case." They never disclosed whether this was a customer environment, honeypot, or research deployment. They explicitly state: "We have no visibility into JADEPUFFER's system prompt or agent configuration." Independent analysts (Krypt3ia, CSO Online experts Vibhum Dubey and Prashant Sharma) converge on "human-supervised AI agent" — a human selected the target, configured the agent, initiated the operation; the LLM executed the kill chain. The AES encryption key was generated but never stored or transmitted — the attacker cannot decrypt. This is either deliberate destruction or an LLM that didn't understand the operational requirement to retain the key. Forbes (Jon Markman) stripped all Sysdig caveats and called it "start to finish by an AI agent" then pivoted to stock recommendations.
+
+**Framework assessment:** JADEPUFFER sits between the Chinese state actor case (80-90% Claude Code automation with human targeting) and The Gentlemen (AI-assisted development, human field operations). It shows more execution-phase automation than The Gentlemen but less strategic autonomy than "fully autonomous" implies. Most accurate description: "human-initiated, LLM-executed ransomware with adaptive but operationally flawed automation."
+
+**Gap impact:** Reinforces ao-1, ao-2 (both already at EXISTS/PARTIAL). Does NOT demonstrate autonomous target selection (ao-3 stays GAP) or selective IP targeting (ip-1 stays GAP). No status changes warranted. Worth creating an intel card with honest framing — the LLM payload execution is real and novel, the autonomy claim is vendor marketing.
+
+**Priority:** READY FOR CARD CREATION — frame as "LLM-automated ransomware operation" not "fully autonomous agentic ransomware."
 
 -----
 
