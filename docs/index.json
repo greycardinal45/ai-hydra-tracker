@@ -25,5 +25,14 @@
     "description": "Full capability framework — 32 capabilities across 7 kill-chain phases, 4-layer architecture, gap analysis, and defensive recommendations. Presented at Infosec Europe, June 2026.",
     "type": "Whitepaper",
     "author": "Darren Humphries"
+  },
+  {
+    "title": "No, An AI Did Not \"Go Rogue.\" I Traced The Causation.",
+    "version": "1.0",
+    "date": "2026-07-23",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/No_An_AI_Did_Not_Go_Rogue_Whitepaper.pdf",
+    "description": "Investigative analysis of the OpenAI ExploitGym / Hugging Face incident. Traces the full causation chain, identifies three ordinary engineering failures (containment, scope, segmentation), and highlights the defender asymmetry where safety guardrails blocked incident responders while the attacker had none.",
+    "type": "Investigative Analysis",
+    "author": "Darren Humphries"
   }
 ]

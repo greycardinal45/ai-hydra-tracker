@@ -307,6 +307,7 @@ function IntelRegistry({ intel }) {
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 10, color: "#8B949E" }}>{i.source}</span>
                 {i.url && <a href={i.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 10, color: "#58A6FF", textDecoration: "none" }}>Source →</a>}
+                {i.document && <a href={i.document} target="_blank" rel="noopener noreferrer" style={{ fontSize: 10, color: "#BC8CFF", textDecoration: "none" }}>Document →</a>}
                 {i.gapsAffected.length > 0 && <span style={{ fontSize: 9, color: "#00D4AA", fontFamily: "monospace" }}>Affects: {i.gapsAffected.join(", ")}</span>}
               </div>
             </div>
@@ -315,6 +316,7 @@ function IntelRegistry({ intel }) {
             <div style={{ padding: "0 16px 10px", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <span style={{ fontSize: 10, color: "#8B949E" }}>{i.source}</span>
               {i.url && <a href={i.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 10, color: "#58A6FF", textDecoration: "none" }}>Source →</a>}
+              {i.document && <a href={i.document} target="_blank" rel="noopener noreferrer" style={{ fontSize: 10, color: "#BC8CFF", textDecoration: "none" }}>Document →</a>}
               {i.gapsAffected.length > 0 && <span style={{ fontSize: 9, color: "#00D4AA", fontFamily: "monospace" }}>Affects: {i.gapsAffected.join(", ")}</span>}
             </div>
           )}
@@ -556,6 +558,7 @@ function App() {
   }, []);
 
   const counts = useMemo(() => { const c = { exists: 0, partial: 0, gap: 0 }; gaps.forEach(g => c[g.status]++); return c; }, [gaps]);
+  const lastUpdated = useMemo(() => { const dates = [...intel.map(i => i.date), ...docs.map(d => d.date)].filter(Boolean).sort(); return dates.length ? dates[dates.length - 1] : null; }, [intel, docs]);
 
   if (loading) return <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", color: "#6e7681", fontFamily: "monospace" }}>Loading framework data…</div>;
   if (error) return <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", color: "#FF6B6B", fontFamily: "monospace" }}>Failed to load data: {error}</div>;
@@ -569,6 +572,7 @@ function App() {
             <span style={{ color: "#FF6B6B", fontSize: 9, fontFamily: "monospace", textTransform: "uppercase", letterSpacing: 2, fontWeight: 800 }}>Live Intelligence Tracker</span>
           </div>
           <h1 style={{ fontSize: 24, fontWeight: 800, margin: "0 0 4px", letterSpacing: -0.5 }}>The AI Hydra — Threat Capability Framework</h1>
+          {lastUpdated && <p style={{ color: "#6e7681", fontSize: 10, margin: "2px 0 0", fontFamily: "monospace" }}>Last updated {lastUpdated}</p>}
           <p style={{ color: "#8B949E", fontSize: 12, margin: "2px 0 0", fontStyle: "italic" }}>When Worms Learn to Think — Capability Framework</p>
           <p style={{ color: "#6e7681", fontSize: 11, margin: "4px 0 0" }}>Tracking the convergence of autonomous AI, offensive cyber tooling, and the engineering gaps that remain.</p>
           <div style={{ display: "flex", gap: 18, marginTop: 12 }}>
