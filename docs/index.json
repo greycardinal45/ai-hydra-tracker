@@ -117,6 +117,15 @@
     "author": "Darren Humphries"
   },
   {
+    "title": "OpenAI / Hugging Face Incident Intel-Facts",
+    "version": "1.0",
+    "date": "2026-07-23",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/OpenAI_HuggingFace_Incident_Intel-Facts.pdf",
+    "description": "Intel facts for the OpenAI ExploitGym sandbox escape and Hugging Face production breach. Source evidence, causation chain, and capability mapping.",
+    "type": "Investigative Analysis",
+    "author": "Darren Humphries"
+  },
+  {
     "title": "JADEPUFFER: The First LLM-Automated Ransomware — What The Evidence Actually Shows",
     "version": "0.8",
     "date": "2026-07-03",
