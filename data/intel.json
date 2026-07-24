@@ -94,7 +94,8 @@
     "gapsAffected": [
       "ao-1",
       "ao-2",
-      "cl-3"
+      "cl-3",
+      "ao-3"
     ]
   },
   {
@@ -272,7 +273,12 @@
     "summary": "HarfangLab's 2026 Threatscape report predicts systematic and automated advanced attacks, documents PROMPTFLUX and PROMPTSTEAL malware families, and cites Sonatype data showing 188% year-over-year increase in open-source supply chain attacks. Also covers the 'assume leak' posture shift and AI well-poisoning (Pravda network).",
     "analysis": "HarfangLab independently validates the convergence thesis from a European vendor perspective. Their prediction of 'systematic automated advanced attacks' describes the same trajectory the Hydra framework models. The 188% supply chain attack increase provides trend context for the Shai-Hulud case study — five waves in eight months is not an anomaly, it's part of an accelerating pattern. Their documentation of PROMPTFLUX/PROMPTSTEAL alongside GTIG's reporting creates cross-vendor corroboration of AI-enabled polymorphic malware being field-deployed. The 'assume leak' recommendation aligns with the Hydra's implications for defenders: if autonomous agents can breach perimeters at machine speed, the defensive focus must shift to making accessed data harder to use rather than preventing all access.",
     "capabilityImpact": "Cross-vendor validation of convergence thesis. 188% supply chain trend contextualises Shai-Hulud.",
-    "gapsAffected": []
+    "gapsAffected": [
+      "ev-1",
+      "c2-1",
+      "ia-1",
+      "ia-2"
+    ]
   },
   {
     "id": "intel-apt34-c2",
@@ -286,7 +292,9 @@
     "analysis": "APT34's use of OneDrive and Exchange Online for C2 is the current-state evidence for c2-1 (C2 via legitimate cloud services). The technique works because the traffic is indistinguishable from normal enterprise Microsoft 365 usage at the network layer. The Hydra extends this by adding polymorphic timing (c2-3) and legitimate user mimicry (c2-5) — the current APT implementation uses legitimate channels but is still detectable by beaconing patterns, unusual data volumes, and atypical access times. The Hydra's AI layer would generate traffic patterns that match the target environment's specific usage baseline, closing the detection gap that currently allows SOC teams to identify APT34's C2.",
     "capabilityImpact": "Current-state evidence for c2-1. Demonstrates the technique the Hydra extends with AI-driven mimicry.",
     "gapsAffected": [
-      "c2-1"
+      "c2-1",
+      "c2-3",
+      "c2-5"
     ]
   },
   {
@@ -301,7 +309,8 @@
     "analysis": "APT35's multi-channel approach (Dropbox + Google Drive + IPFS simultaneously) is a manual implementation of the Hydra's channel-switching concept (c2-4). The operator selects which channels to use and when to rotate. The Hydra automates this with dynamic C2 rotation — PROMPTSPY already demonstrates runtime infrastructure updates without redeployment. APT35's use of IPFS (decentralised, censorship-resistant) adds a channel category not present in most C2 frameworks and could be adopted by the Hydra as a resilience fallback. The gap: APT35's channel management is human-directed. The Hydra's version would assess channel health autonomously and rotate based on detection risk.",
     "capabilityImpact": "Multi-channel C2 demonstrated. Manual channel management — the Hydra automates this.",
     "gapsAffected": [
-      "c2-1"
+      "c2-1",
+      "c2-4"
     ]
   },
   {
@@ -334,7 +343,8 @@
     "gapsAffected": [
       "ao-1",
       "ao-2",
-      "ia-2"
+      "ia-2",
+      "ao-3"
     ]
   },
   {
@@ -450,7 +460,8 @@
       "c2-1",
       "c2-4",
       "ao-3",
-      "ip-1"
+      "ip-1",
+      "ao-5"
     ]
   },
   {
@@ -522,7 +533,12 @@
       "ao-2",
       "ao-5",
       "cl-3",
-      "ev-1"
+      "ev-1",
+      "ia-1",
+      "ia-2",
+      "ip-1",
+      "c2-5",
+      "sd-3"
     ]
   },
   {
@@ -544,7 +560,11 @@
       "c2-1",
       "ev-2",
       "ev-4",
-      "ao-2"
+      "ao-2",
+      "ao-1",
+      "ao-5",
+      "c2-5",
+      "sd-3"
     ]
   },
   {
@@ -564,7 +584,10 @@
       "ia-4",
       "ao-1",
       "cl-3",
-      "cl-4"
+      "cl-4",
+      "ao-2",
+      "pc-2",
+      "ia-1"
     ]
   },
   {
@@ -604,7 +627,9 @@
       "ao-1",
       "ao-2",
       "cl-3",
-      "pc-1"
+      "pc-1",
+      "ao-3",
+      "ip-1"
     ]
   }
 ]
