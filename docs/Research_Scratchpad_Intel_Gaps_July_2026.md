@@ -75,7 +75,7 @@
 
 **Preliminary assessment:** Distinct from Mini Shai-Hulud — Shai-Hulud is a self-propagating worm that steals credentials and infects downstream. Sapphire Sleet is state-actor targeted compromise of specific high-value packages. Different lane: state-sponsored supply chain initial access (ia-1, ia-2) rather than autonomous worm propagation. The 19-minute timeline for Mastra is notable — speed of exploitation. The AI-framework targeting (Mastra is an AI agent framework) is interesting but may be opportunistic rather than deliberate AI-targeting.
 
-**Priority:** MEDIUM-HIGH — distinct from existing supply chain tracking, state attribution adds weight.
+**CARD CREATED 24 July 2026** — `intel-sapphire-sleet-npm`. Both Microsoft sources verified. Distinct lane from Shai-Hulud (human-directed targeting vs autonomous propagation). No gap status changes; reinforces ia-1, ia-2, pc-1, sd-1, ao-1.
 
 -----
 
