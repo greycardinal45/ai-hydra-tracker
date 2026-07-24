@@ -631,5 +631,24 @@
       "ao-3",
       "ip-1"
     ]
+  },
+  {
+    "id": "intel-sapphire-sleet-npm",
+    "date": "2026-03-31",
+    "title": "Sapphire Sleet: DPRK state actor compromises Axios and Mastra AI npm supply chains",
+    "source": "Microsoft Security Blog / SANS",
+    "type": "Nation-state AI ops",
+    "severity": "critical",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/04/01/mitigating-the-axios-npm-supply-chain-compromise/",
+    "summary": "North Korean state actor Sapphire Sleet executed two high-impact npm supply chain compromises. On 31 March 2026, malicious Axios versions (1.14.1, 0.30.4) were published, injecting a fake dependency (plain-crypto-js) that deployed cross-platform RATs via postinstall hooks — Windows PowerShell RAT, macOS native binary, Linux Python loader — all beaconing to sfrclak[.]com:8000. Axios has over 70 million weekly downloads. On 17 June 2026, the same actor compromised the ehindero npm maintainer account and poisoned 140+ packages in the @mastra scope within 19 minutes. The Mastra payload was a three-stage operation: obfuscated 4,572-byte dropper, 41KB cross-platform tasking client performing wallet inventory and browser history collection, and a PowerShell backdoor establishing SYSTEM-level persistence. Both campaigns used identical TTPs: dependency injection via postinstall hooks, cross-platform payload selection, multi-mechanism persistence (registry Run keys, LaunchAgents, systemd units), and credential/wallet harvesting. Microsoft and Google attributed both campaigns to Sapphire Sleet with high confidence. The targeting of Mastra — an AI agent framework — places AI developer infrastructure directly in the state-sponsored supply chain crosshairs.",
+    "analysis": "Sapphire Sleet operates in a different lane from Mini Shai-Hulud (intel-shai-hulud) and Miasma (intel-miasma). Shai-Hulud is a self-propagating worm that steals maintainer credentials and autonomously infects downstream packages — it IS the supply chain propagation. Sapphire Sleet is a state-directed operation where humans select high-value targets (Axios at 70M weekly downloads, Mastra as an AI framework), compromise specific maintainer accounts, and push weaponised versions. The distinction matters for the framework: Shai-Hulud evidences autonomous propagation capabilities; Sapphire Sleet evidences state-sponsored supply chain initial access at scale. The 19-minute timeline for the Mastra operation — from weaponised dependency publication to 140+ packages poisoned — demonstrates the operational tempo achievable when supply chain attack playbooks are repeatable. This is human-directed speed, not AI-autonomous speed, but the playbook standardisation (identical TTP fingerprint across both campaigns) suggests a maturing operational process that could be AI-augmented in future iterations. The cross-platform payload selection (Windows/macOS/Linux with OS-specific persistence mechanisms) is a solved engineering problem at the foundry level (sd-1), not evidence of AI orchestration. The AI-framework targeting (Mastra) is notable: compromising developer workstations building AI agents yields API keys, model access tokens, and agent configurations — a supply chain route into the AI infrastructure itself. This cross-references with SentinelOne's observation of 140% YoY increase in AI-related secrets in code repositories. For the Hydra thesis, Sapphire Sleet validates that state actors are actively working the supply chain lane at production scale, but the operations are human-directed throughout. No AI orchestration is demonstrated in the attack itself.",
+    "capabilityImpact": "No status change. Reinforces ia-1, ia-2 (EXISTS) via supply chain initial access at scale. Reinforces pc-1 (EXISTS) via cross-platform multi-mechanism persistence. Reinforces sd-1 (EXISTS) via state-sponsored operational programme with repeatable playbooks. Directional for ao-1 (target selection of high-value packages) but targeting is human-directed, not AI-autonomous.",
+    "gapsAffected": [
+      "ia-1",
+      "ia-2",
+      "pc-1",
+      "sd-1",
+      "ao-1"
+    ]
   }
 ]
