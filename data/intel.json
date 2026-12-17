@@ -650,5 +650,24 @@
       "sd-1",
       "ao-1"
     ]
+  },
+  {
+    "id": "intel-exploit-agent",
+    "date": "2026-11-16",
+    "title": "exploit_agent: GTIG reports multi-agent patch-to-exploit framework — uncorroborated single-source finding",
+    "source": "Google Threat Intelligence Group",
+    "type": "Autonomous offensive operation",
+    "severity": "high",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+    "summary": "GTIG's Q4 2026 AI Threat Tracker reported an exposed staging server hosting exploit_agent, a multi-agent framework that chains frontier and locally hosted LLMs to automate patch-to-exploit weaponisation. The framework continuously compares source code before and after vendors publish patches for web applications, infers the vulnerability from the diff, drafts exploit code, and executes it. GTIG described this as the first observed fully automated discovery-to-exploitation process with no human in the loop. Russian-language comments were found in the code. Victim telemetry on the server suggested targeting of French media, entertainment, and education sites. GTIG did not name an actor or formally attribute the framework. The staging server was found due to attacker OPSEC error. No public repository for exploit_agent exists, no independent researcher has examined the code, and no separate forensic analysis has been published. The 'fully automated' characterisation is GTIG's editorial assessment, unverifiable without access to the artefact.",
+    "analysis": "Single-source, uncorroborated capability finding from an intelligence vendor. Everything known about exploit_agent traces to one GTIG report. The underlying capability — AI-driven source-code patch diffing to generate exploits against web applications — is independently demonstrated in academic research (Kang et al. 2024, Patch-to-PoC, CVE-Genie, DoGNAVY-Exploit) and one controlled vendor study (Anthropic: Firefox exploit within ~1 hour of patch). But all corroborating evidence operates on source-code diffs against web applications and open-source software. No evidence exists for AI-driven reverse-engineering of binary or firmware patches against hardened infrastructure targets — the scenario that matters for defenders (Fortinet, Palo Alto PAN-OS, Cisco ASA, Windows kernel, ESXi). The collapsing patch gap for infrastructure devices is real and measurable (Fortinet FortiWeb 6 days, Ivanti ITSM 1 day, Mandiant M-Trends 2026 mean TTE negative 7 days) but is currently attributable to human skill and operational tempo, not AI-driven automation. The signal to monitor is whether the time between infrastructure binary patch release and first exploitation shrinks materially beyond these human-achievable baselines — that would indicate the AI exploit foundry component has arrived. As of December 2026, it has not. Cross-references intel-gtig-zeroday (the GTIG 2FA bypass that moved ia-5 to PARTIAL — also a web application logic flaw, same target class). The architectural pattern (monitor → diff → generate → test → deploy) is a directional signal for sd-3 (auto field-to-foundry loop) but is structurally different: this is foundry-to-field (proactive patch monitoring), not field-to-foundry (field agent requesting capabilities from the foundry).",
+    "capabilityImpact": "No status change. Uncorroborated single-source finding. Reinforces ia-2 (EXISTS) and ia-5 (PARTIAL) within the existing source-code/web application scope. Directional signal for sd-3 (foundry-to-field pipeline architecture exists for source-code targets, but this is not the field-to-foundry loop sd-3 describes). Does not evidence infrastructure-class binary/firmware weaponisation. The foundry watchpoint: monitor for shrinking infrastructure patch-to-exploit timelines beyond current human baselines.",
+    "gapsAffected": [
+      "ia-2",
+      "ia-5",
+      "ao-1",
+      "ao-2",
+      "sd-3"
+    ]
   }
 ]
