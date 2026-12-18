@@ -652,6 +652,24 @@
     ]
   },
   {
+    "id": "intel-artex",
+    "date": "2026-07-25",
+    "title": "ARTEX: state actor adoption of open-source AI pentesting framework at industrial scale",
+    "source": "Microsoft Threat Intelligence / FBI / CISA",
+    "type": "Nation-state AI ops",
+    "severity": "critical",
+    "url": "https://www.helpnetsecurity.com/2026/11/27/artex-ai-pentest-framework-china-north-korea-state-hackers/",
+    "summary": "Microsoft confirmed that Chinese and North Korean state actors have integrated ARTEX, an open-source AI pentesting framework backed by a DeepSeek model, into production offensive operations. Six named threat actors: Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon. Originally published on GitHub in July 2026 by user Autumn-27, the repository was taken down in October 2026 but 130+ forks remain in circulation. ThreatBook claimed ownership in November 2026 and began selling ARTEX Pro commercially, providing visibility into usage expansion and adoption metrics. Storm-0940 logged 151,000+ failed M365 sign-ins in a single password-spraying campaign, peaking at 2,900 failures per minute. In one documented case, an AI agent progressed from searching GitHub for client secrets to extracting data from Azure Key Vault in five minutes. FBI dated ARTEX use to at least August 2026 and issued a separate warning alongside AWS about ARTEX being used to steal AI and cloud credentials at industrial scale. CISA subsequently named ARTEX in a formal advisory listing five agentic offensive frameworks. Microsoft explicitly stated that ARTEX does not introduce new attack techniques; it accelerates existing ones through AI-driven orchestration of commodity pentesting tools. Microsoft did not link ThreatBook to any of the documented attacks.",
+    "analysis": "ARTEX is architecturally distinct from PentAGI (intel-pentagi) in one critical dimension: PentAGI is an open-source tool that could be misused; ARTEX is an open-source tool that IS being misused, by named state actors, in production campaigns documented by three independent government and vendor sources. This is the commodity-availability thesis proven at the state tier. The 151,000+ M365 sign-in spray is volume, not sophistication; the five-minute GitHub-to-Key-Vault timeline is the tempo compression thesis in a single data point. Neither represents a new offensive capability. ARTEX chains existing pentesting tools (credential spraying, secret scanning, cloud API enumeration) with DeepSeek-backed orchestration. The result is industrialised reconnaissance and initial access at a pace that overwhelms conventional monitoring. The ThreatBook commercialisation trajectory is worth tracking: the open-source-to-commercial pipeline provides a future indicator of adoption breadth, feature development, and potential capability uplift through the Pro tier. The 130+ fork count establishes the proliferation baseline. Cross-references intel-pentagi (the architectural predecessor), intel-china-claude (state actor AI-driven operations at similar automation levels), intel-nemesiis (ARTEX confirmed as the reconnaissance framework in the NemesIIS campaign against US federal targets). ARTEX does not advance the framework because it does not introduce new techniques, generate novel exploits, perform adaptive evasion, or demonstrate environment value assessment. It is cheap industrialisation, not sophistication. Within the weaponisation analogy, ARTEX is the equivalent of a widely available conventional weapon: real disruption, disproportionate response, broad proliferation, but not on the development path to precision capability.",
+    "capabilityImpact": "No status change. Reinforces ao-1 (EXISTS) and ao-2 (PARTIAL) with production-validated state actor deployment across six named threat groups. Reinforces ia-1 and ia-2 (EXISTS) with industrial-scale credential spraying and cloud secret extraction. Does NOT advance ao-3 (no environment value assessment demonstrated), ao-5 (no adaptive evasion against SOC hunting), or sd-3 (no field-to-foundry feedback loop). The significance is proliferation and adoption velocity, not capability advancement.",
+    "gapsAffected": [
+      "ao-1",
+      "ao-2",
+      "ia-1",
+      "ia-2"
+    ]
+  },
+  {
     "id": "intel-exploit-agent",
     "date": "2026-11-16",
     "title": "exploit_agent: GTIG reports multi-agent patch-to-exploit framework — uncorroborated single-source finding",
