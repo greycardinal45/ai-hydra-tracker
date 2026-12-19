@@ -410,10 +410,15 @@ function Timeline({ gaps, intel }) {
               {dates.map((d, j) => {
                 const c = counts(d), x = LX + j * CW + CW * 0.16, bw = CW * 0.68, y0 = 26, hgt = 48, t = rows.length;
                 const hg = hgt * c.gap / t, hp = hgt * c.partial / t, he = hgt * c.exists / t;
+                const changed = j === 0 || (() => { const p = counts(dates[j - 1]); return p.exists !== c.exists || p.partial !== c.partial || p.gap !== c.gap; })();
+                const xc = x + bw / 2;
                 return (<g key={d}>
                   <rect x={x} y={y0} width={bw} height={hg} fill={STATUS.gap.color} opacity="0.9" />
                   <rect x={x} y={y0 + hg} width={bw} height={hp} fill={STATUS.partial.color} opacity="0.9" />
                   <rect x={x} y={y0 + hg + hp} width={bw} height={he} fill={STATUS.exists.color} opacity="0.9" />
+                  {changed && c.gap > 0 && <text x={xc} y={y0 + hg / 2 + 3.5} fill="#fff" fontSize="8" fontWeight="800" fontFamily="monospace" textAnchor="middle">{c.gap}</text>}
+                  {changed && c.partial > 0 && <text x={xc} y={y0 + hg + hp / 2 + 3.5} fill="#0D1117" fontSize="8" fontWeight="800" fontFamily="monospace" textAnchor="middle">{c.partial}</text>}
+                  {changed && c.exists > 0 && <text x={xc} y={y0 + hg + hp + he / 2 + 3.5} fill="#0D1117" fontSize="8" fontWeight="800" fontFamily="monospace" textAnchor="middle">{c.exists}</text>}
                 </g>);
               })}
               {(() => { const out = []; let y = TOP; phases.forEach((ph, pi) => { const n = rows.filter(g => g.phase === ph).length, y0 = y, y1 = y + n * CH;
