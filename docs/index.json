@@ -1,5 +1,14 @@
 [
   {
+    "title": "Kill Chain Token Economics and the Context Quality Paradox",
+    "version": "1.0",
+    "date": "2026-12-19",
+    "url": "https://greycardinal45.github.io/ai-hydra-tracker/docs/Kill_Chain_Token_Economics_v1.0.pdf",
+    "description": "Maps the ARTEX kill chain against token consumption economics and context window constraints. Establishes the 128K sweet spot, the context quality paradox (larger windows produce worse offensive outcomes), hardware economics by attacker tier, multi-model orchestration architectures (BOSSAI mesh, jailbreak proxy, risk sharding), the jailbreak tax (up to 92% accuracy loss), and the inverse relationship between token efficiency and attribution safety across three operational paths. Includes forensic exposure analysis and the grey-market token economy.",
+    "type": "Research Paper",
+    "author": "Darren Humphries"
+  },
+  {
     "title": "AI Exploitation Cross-Correlation Analysis",
     "version": "1.0",
     "date": "2026-06-06",
