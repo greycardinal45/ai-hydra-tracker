@@ -86,9 +86,12 @@
     "id": "ao-2",
     "phase": "AI Orchestration",
     "name": "Real-time tool selection",
-    "status": "partial",
-    "source": "PentAGI multi-agent, PROMPTSPY, NodeZero HVT",
-    "updated": "2026-05-11"
+    "status": "exists",
+    "source": "Unit 42 (10+ campaigns, 1.4s intervals, adaptive technique fallback), ARTEX (six named state actors), Chinese state campaigns (Anthropic + GTIG), PROMPTSPY runtime",
+    "updated": "2026-11-24",
+    "changed": "2026-11-24",
+    "previousStatus": "partial",
+    "evidence": "intel-unit42-agents"
   },
   {
     "id": "ao-3",

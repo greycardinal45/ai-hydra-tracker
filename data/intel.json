@@ -10,6 +10,13 @@
     "summary": "GTIG identified a criminal group using AI to discover and weaponise a 2FA bypass in a popular open-source web administration tool. The exploit targeted a semantic logic flaw — a hardcoded trust assumption that contradicted the application's authentication enforcement. GTIG concluded with high confidence that AI was involved, citing hallucinated CVSS scores, educational docstrings, and LLM-characteristic Python formatting. The planned mass exploitation event was disrupted before launch.",
     "analysis": "This is the first documented case of AI being used to both discover AND weaponise a zero-day vulnerability. The significance for the Hydra framework is twofold. First, it partially closes the zero-day weaponisation gap (ia-5) — previously assessed as requiring a human development team. For logic-class flaws (semantic errors, hardcoded trust assumptions), LLMs can now perform the full discover-to-exploit pipeline. Second, it validates the weapons foundry model: the exploit was a Python script with structured output, exactly the kind of artefact an AI field agent could request and receive through C2. Memory corruption weaponisation still requires human expertise, but the logic-flaw category — which includes authentication bypasses, authorisation failures, and business logic errors — is now within autonomous reach.",
     "capabilityImpact": "Moved ia-5 from GAP to PARTIAL. Logic-flaw zero-days can now be AI-discovered and AI-weaponised. Memory corruption remains a foundry requirement.",
+    "statusChanges": [
+      {
+        "gap": "ia-5",
+        "from": "gap",
+        "to": "partial"
+      }
+    ],
     "gapsAffected": [
       "ia-5"
     ]
@@ -25,6 +32,18 @@
     "summary": "PROMPTSPY is an Android backdoor embedding Google's Gemini 2.5-flash-lite as an on-device autonomous reasoning engine. Its core module, GeminiAutomationAgent, serialises the device's UI state via the Android Accessibility API, sends it to Gemini's production API endpoint, and receives structured commands instructing the malware how to interact with the device. It can autonomously execute gestures, replay biometric authentication patterns, render invisible overlays to block uninstallation, and dynamically rotate its C2 infrastructure (API keys and VNC relay servers) at runtime without redeployment.",
     "analysis": "PROMPTSPY is the closest real-world implementation to the Hydra's AI orchestration layer observed to date. The observe-reason-act loop (serialise environment state → send to LLM → receive structured commands → execute) is architecturally identical to what the Hydra requires for autonomous decision-making. Three specific capabilities advance the framework: (1) dynamic C2 rotation without redeployment closes the channel-switching gap for infrastructure resilience; (2) the anti-uninstall overlay demonstrates real-time adaptive evasion against user actions — not yet against SOC hunting, but the architecture pattern is proven; (3) the biometric replay capability shows the malware interpreting and mimicking human behaviour, which is a primitive form of the legitimate-user-mimicry concept. The limitation: PROMPTSPY operates on a single mobile device, not across an enterprise network. Scaling this architecture to network-level lateral movement and multi-host orchestration is the remaining engineering challenge.",
     "capabilityImpact": "Moved c2-4 (dynamic C2 rotation) and ev-3 (AI real-time evasion) from GAP to PARTIAL. Reinforced ao-2 (real-time tool selection).",
+    "statusChanges": [
+      {
+        "gap": "c2-4",
+        "from": "gap",
+        "to": "partial"
+      },
+      {
+        "gap": "ev-3",
+        "from": "gap",
+        "to": "partial"
+      }
+    ],
     "gapsAffected": [
       "c2-4",
       "ev-3",
@@ -422,6 +441,13 @@
     "summary": "GTIG documented two LLM-enabled malware families used in the wild. QuietVault, a credential stealer, uses an AI prompt and on-host AI CLI tools to search a compromised host for additional secrets to exfiltrate. PromptSteal (also tracked as LameHug; first reported by CERT-UA in July 2025), attributed to Russian APT28, is a data miner that queries Qwen2.5-Coder-32B-Instruct via the Hugging Face API to generate one-line Windows commands at runtime, which it executes to collect and exfiltrate data.",
     "analysis": "This is the IP-theft lane of the thesis with an LLM in the loop, deployed by a nation-state rather than demonstrated in a lab — the 'steal like a state-sponsored espionage campaign' leg, AI-driven. It advances pc-2 (selective data ID by LLM) and supports ao-2 (real-time tool selection): the malware ships no fixed collection routine but synthesises collection commands against the live host. It is the production-use counterpart to the Ransomware 3.0 POC (intel-ransomware3) — that paper demonstrates value-based selection in a sandbox; PromptSteal demonstrates LLM-driven dynamic collection in the field. Limitation: collection is broad (secrets, documents) rather than selective against a defined IP objective function, so it does not reach ip-1.",
     "capabilityImpact": "Moves pc-2 from PARTIAL to EXISTS. LLM-driven data identification and dynamic collection-command generation is documented in production APT use, not just sandbox.",
+    "statusChanges": [
+      {
+        "gap": "pc-2",
+        "from": "partial",
+        "to": "exists"
+      }
+    ],
     "gapsAffected": [
       "pc-2",
       "ao-2",
@@ -439,6 +465,13 @@
     "summary": "Academic proof-of-concept in which an LLM orchestrates the full ransomware lifecycle. At runtime the model is queried to synthesise environment-specific payload code, autonomously selects high-value files, and composes tailored ransom notes. Three payload classes — exfiltrate, encrypt, destroy — are mapped to context: exfiltration on a personal computer, encryption on a company server, destruction on a controller. Each generated instance differs. Implemented and demonstrated in a controlled environment; not observed in the wild.",
     "analysis": "The closest published artefact to the Hydra integration thesis: a single POC that fuses selective high-value targeting (IP-theft lane), environment-aware value assessment, and dynamic payload generation (the foundry function pulled inline). It speaks to two red gaps. For ao-3 (environment value assessment) it is a sandbox demonstration of an AI evaluating context — PC vs server vs controller — and choosing objective accordingly, which under the framework's GAP-to-PARTIAL criteria is the trigger. For ip-1 (selective IP targeting) it is supporting but not sufficient: file-value selection in a benign sandbox is not mission-objective IP exfiltration under live defensive pressure. Cross-references intel-promptsteal (the in-the-wild collection counterpart) and intel-shai-hulud (the worm-lane component this POC lacks). Honest limitation: research, not a documented operation; the move to PARTIAL is POC-grade and must be labelled as such. Counter-position to retain: SentinelOne's read that LLMs are producing industrialised extortion, not superintelligent malware.",
     "capabilityImpact": "Moves ao-3 from GAP to PARTIAL (sandbox demonstration of environment value assessment, POC-grade). Supporting evidence for ip-1; ip-1 recommended to stay GAP pending adversarial-conditions demonstration.",
+    "statusChanges": [
+      {
+        "gap": "ao-3",
+        "from": "gap",
+        "to": "partial"
+      }
+    ],
     "gapsAffected": [
       "ao-3",
       "ip-1",
@@ -686,6 +719,32 @@
       "ao-1",
       "ao-2",
       "sd-3"
+    ]
+  },
+  {
+    "id": "intel-unit42-agents",
+    "date": "2026-11-24",
+    "title": "Unit 42: 10+ autonomous AI agent campaigns with 17x tempo acceleration and adaptive technique selection",
+    "source": "Unit 42 / Palo Alto Networks / CISA / FBI",
+    "type": "Autonomous offensive operation",
+    "severity": "high",
+    "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
+    "summary": "Unit 42 tracked more than 10 global campaigns between July and September 2026 where attackers deployed autonomous AI agents post-web shell on vulnerable internet-facing web applications. Every campaign began with a web shell established by a human operator. Once AI agents assumed control, the median inter-command interval dropped from 23.9 seconds (human reconnaissance phase) to 1.4 seconds (AI agent phase), a 17x tempo acceleration at the point of handoff. Agents adaptively selected privilege escalation techniques in sequence when earlier ones failed: in one documented chain, an agent tried Copy Fail (CVE-2026-31431), then PwnKit (CVE-2021-4034), then CVE-2024-1086, and when all three failed it wrote and compiled C code on target. No compiled backdoor and no custom C2 framework were recovered in any campaign; agents used whatever tools and techniques were available on the compromised host. Separately, CISA published 'Defending Against Malicious Use of Agentic Offensive Frameworks' on 30 November 2026, formally naming five tools: ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI. This is the first time the US government has formally listed agentic offensive tools in a defensive advisory. CISA explicitly stated these tools accelerate existing attacks rather than introduce new TTPs or vulnerabilities. The FBI followed with a PSA on 5 December 2026 (revised 8 December), reporting some intrusions went from initial targeting to privileged access in under three hours. FBI dated ARTEX use to at least August 2026.",
+    "analysis": "This card consolidates the strongest field evidence for real-time autonomous tool selection with the institutional validation that agentic offensive operations have crossed the threshold for formal government advisory. The Unit 42 data is the most quantitatively rigorous: 10+ independent campaigns, measurable AI behavioural signatures (1.4-second command intervals), and adaptive technique fallback documented across multiple operations. The agents did not follow a fixed script; they assessed the host environment and selected techniques accordingly, including writing and compiling novel code when known exploits failed. Combined with ARTEX state actor adoption (intel-artex: six named threat groups, 151K M365 sign-ins, GitHub-to-Key-Vault in five minutes), the Chinese 80% campaigns (intel-china-claude, intel-gtig-gtg1002: two independent sources confirming state-level AI-driven offensive operations), and PROMPTSPY runtime tool selection (intel-promptspy), the evidence for production-validated, field-deployed real-time tool selection now comes from four independent data streams across multiple threat actor groups and geographic regions. The CISA/FBI institutional validation is significant not for technical content but for what it signals: the agentic offensive thesis has crossed from vendor and research reporting into official US government threat assessment. CISA naming five frameworks in a formal advisory means defenders can no longer treat this as a future concern. The FBI three-hour targeting-to-privileged-access claim is single-source and unverified against the primary PSA, but directionally consistent with the Unit 42 tempo data. The web shell prerequisite in the Unit 42 campaigns limits the scope to post-initial-access operations, but ao-2 measures tool selection, not initial access. The adaptive technique fallback across 10+ unrelated campaigns is the production validation this gap has been waiting for. Cross-references intel-artex (state actor scale), intel-pentagi (CISA-named framework, architectural predecessor), intel-china-claude and intel-gtig-gtg1002 (80% autonomous operations), intel-promptspy (runtime tool selection), intel-cleverhans-worm (academic validation of adaptive per-target reasoning).",
+    "capabilityImpact": "Moves ao-2 (real-time tool selection) from PARTIAL to EXISTS. Four independent production data streams now confirm autonomous tool selection in field operations: Unit 42 (10+ campaigns, 1.4s intervals, adaptive technique fallback), ARTEX (six named state actors via Microsoft), Chinese state campaigns (Anthropic + GTIG independently), and PROMPTSPY (runtime command generation via Hugging Face API). The web shell prerequisite does not disqualify the evidence; ao-2 measures tool selection, not initial access. CISA/FBI institutional validation confirms the agentic offensive thesis has entered formal government threat assessment. No other gap status changes.",
+    "statusChanges": [
+      {
+        "gap": "ao-2",
+        "from": "partial",
+        "to": "exists"
+      }
+    ],
+    "gapsAffected": [
+      "ao-2",
+      "ao-1",
+      "ia-1",
+      "ia-2",
+      "cl-4"
     ]
   },
   {
